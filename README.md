@@ -7,8 +7,8 @@ A mod menu for **Kindergarten** and **Kindergarten 2**. One download, works in b
 ## Install
 
 1. Download the zip: **[HallPass.zip](https://github.com/bbau8835/hall-pass-kindergarten/raw/main/download/HallPass.zip)**
-2. Close the game.
-3. Copy everything in the zip into the game's folder, next to its `.exe`:
+2. Right-click the zip and pick **Extract All**. Close the game if it's open.
+3. Copy everything you extracted into the game's folder, next to its `.exe`:
    - `steamapps\common\Kindergarten`
    - `steamapps\common\Kindergarten 2`
 4. Start the game. A yellow note says "Hall Pass is on". Press **F6**.
