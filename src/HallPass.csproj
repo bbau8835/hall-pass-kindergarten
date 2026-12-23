@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Build:  dotnet build -c Release -p:Game="C:\Program Files (x86)\Steam\steamapps\common\Kindergarten 2"
+       The game folder needs BepInEx 5 in it. The same HallPass.dll works in both games. -->
+  <PropertyGroup>
+    <AssemblyName>HallPass</AssemblyName>
+    <TargetFramework>net472</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <NoWarn>CS1701;CS1702;MSB3277</NoWarn>
+    <Data Condition="'$(Data)' == '' And Exists('$(Game)\Kindergarten2_Data')">$(Game)\Kindergarten2_Data\Managed</Data>
+    <Data Condition="'$(Data)' == ''">$(Game)\Kindergarten_Data\Managed</Data>
+    <Core Condition="'$(Core)' == ''">$(Game)\BepInEx\core</Core>
+    <!-- Compile against the .NET files that ship with the game, so nothing has to be downloaded. -->
+    <FrameworkPathOverride>$(Data)</FrameworkPathOverride>
+    <AutomaticallyUseReferenceAssemblyPackages>false</AutomaticallyUseReferenceAssemblyPackages>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="$(Data)\UnityEngine*.dll;$(Data)\Assembly-CSharp*.dll;$(Data)\Rewired_Core.dll;$(Data)\DOTween.dll;$(Data)\Unity.TextMeshPro.dll;$(Data)\netstandard.dll" Private="false" />
+    <Reference Include="$(Core)\BepInEx.dll;$(Core)\0Harmony.dll" Private="false" />
+  </ItemGroup>
+</Project>
